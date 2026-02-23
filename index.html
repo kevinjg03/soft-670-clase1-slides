@@ -169,6 +169,535 @@ plt.show()
   </div>
 </section>
 
+<section class="bg-light">
+    <div class="wrap">
+      <h2>Pipeline de Análisis de Datos</h2>
+      <p class="text-intro">De datos crudos → decisiones accionables</p>
+  
+      <div class="pipeline-card">
+        <svg viewBox="0 0 1200 220" class="pipeline-svg" role="img" aria-label="Pipeline de análisis de datos">
+          <!-- Conectores -->
+          <defs>
+            <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+              <path d="M0,0 L12,6 L0,12 Z"></path>
+            </marker>
+          </defs>
+  
+          <line x1="180" y1="110" x2="360" y2="110" class="pipe" marker-end="url(#arrow)"></line>
+          <line x1="420" y1="110" x2="600" y2="110" class="pipe" marker-end="url(#arrow)"></line>
+          <line x1="660" y1="110" x2="840" y2="110" class="pipe" marker-end="url(#arrow)"></line>
+          <line x1="900" y1="110" x2="1080" y2="110" class="pipe" marker-end="url(#arrow)"></line>
+  
+          <!-- Bloques -->
+          <g class="step step-1">
+            <rect x="40" y="60" rx="18" ry="18" width="160" height="100" class="node"></rect>
+            <text x="120" y="105" text-anchor="middle" class="node-title">Ingesta</text>
+            <text x="120" y="130" text-anchor="middle" class="node-sub">CSV / Excel / DB</text>
+          </g>
+  
+          <g class="step step-2">
+            <rect x="280" y="60" rx="18" ry="18" width="160" height="100" class="node"></rect>
+            <text x="360" y="105" text-anchor="middle" class="node-title">Limpieza</text>
+            <text x="360" y="130" text-anchor="middle" class="node-sub">Tipos / Nulos</text>
+          </g>
+  
+          <g class="step step-3">
+            <rect x="520" y="60" rx="18" ry="18" width="160" height="100" class="node"></rect>
+            <text x="600" y="105" text-anchor="middle" class="node-title">Transformación</text>
+            <text x="600" y="130" text-anchor="middle" class="node-sub">Features</text>
+          </g>
+  
+          <g class="step step-4">
+            <rect x="760" y="60" rx="18" ry="18" width="160" height="100" class="node"></rect>
+            <text x="840" y="105" text-anchor="middle" class="node-title">Exploración</text>
+            <text x="840" y="130" text-anchor="middle" class="node-sub">EDA + Outliers</text>
+          </g>
+  
+          <g class="step step-5">
+            <rect x="1000" y="60" rx="18" ry="18" width="160" height="100" class="node"></rect>
+            <text x="1080" y="105" text-anchor="middle" class="node-title">Comunicar</text>
+            <text x="1080" y="130" text-anchor="middle" class="node-sub">Gráficos + Insights</text>
+          </g>
+        </svg>
+      </div>
+  
+      <div class="grid sm">
+        <div class="column">
+          <h4>Idea clave</h4>
+          <p>No es “hacer gráficos”. Es construir un flujo repetible que produzca decisiones.</p>
+        </div>
+        <div class="column">
+          <h4>En la Clase 1</h4>
+          <p>Hacemos hasta “Comunicar” con un mini-reporte y export de datos limpios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Pipeline del Lab 1 (Avanzado)</h2>
+      <p class="text-intro">El notebook es una fábrica: entrada → salida confiable</p>
+  
+      <div class="pipeline-vertical">
+  
+        <div class="pstep">
+          <div class="pbadge">1</div>
+          <div>
+            <h4>Cargar & Perfilar</h4>
+            <p><strong>df.head()</strong>, <strong>df.info()</strong>, nulos, tipos, primeras hipótesis.</p>
+          </div>
+        </div>
+  
+        <div class="pstep">
+          <div class="pbadge">2</div>
+          <div>
+            <h4>Limpiar</h4>
+            <p>Normalizar <strong>strings</strong>, parsear <strong>precios</strong>, <strong>cantidades</strong> y <strong>fechas</strong>.</p>
+          </div>
+        </div>
+  
+        <div class="pstep">
+          <div class="pbadge">3</div>
+          <div>
+            <h4>Nulos</h4>
+            <p>Comparar: <strong>drop</strong> vs <strong>imputación</strong> y justificar decisión.</p>
+          </div>
+        </div>
+  
+        <div class="pstep">
+          <div class="pbadge">4</div>
+          <div>
+            <h4>Feature Engineering</h4>
+            <p>Crear <strong>total</strong>, <strong>mes</strong>, <strong>día</strong>, fin de semana.</p>
+          </div>
+        </div>
+  
+        <div class="pstep">
+          <div class="pbadge">5</div>
+          <div>
+            <h4>Outliers</h4>
+            <p>Detectar con <strong>IQR</strong>, contar outliers y decidir si se filtran.</p>
+          </div>
+        </div>
+  
+        <div class="pstep">
+          <div class="pbadge">6</div>
+          <div>
+            <h4>Visualizar & Reportar</h4>
+            <p>4 gráficos + mini-reporte: 3 hallazgos, 1 limitación, 1 recomendación.</p>
+          </div>
+        </div>
+  
+      </div>
+  
+      <p class="note">
+        Output final: <strong>data/processed/ventas_limpio.csv</strong> + conclusiones accionables.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-light">
+    <div class="wrap">
+      <h2>Pipeline Real: de archivos a decisiones</h2>
+      <p class="text-intro">Esto es lo que construimos en análisis de datos (y lo que el proyecto final debe evidenciar).</p>
+  
+      <div class="pipeline-card">
+        <svg viewBox="0 0 1200 300" class="pipeline-svg" role="img" aria-label="Pipeline real de análisis de datos">
+          <defs>
+            <marker id="arrow2" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+              <path d="M0,0 L12,6 L0,12 Z"></path>
+            </marker>
+          </defs>
+  
+          <!-- Conectores -->
+          <line x1="170" y1="150" x2="325" y2="150" class="pipe" marker-end="url(#arrow2)"></line>
+          <line x1="415" y1="150" x2="570" y2="150" class="pipe" marker-end="url(#arrow2)"></line>
+          <line x1="660" y1="150" x2="815" y2="150" class="pipe" marker-end="url(#arrow2)"></line>
+          <line x1="905" y1="150" x2="1060" y2="150" class="pipe" marker-end="url(#arrow2)"></line>
+  
+          <!-- Nodo 1: RAW -->
+          <g class="step step-1">
+            <rect x="40" y="85" rx="18" ry="18" width="160" height="130" class="node"></rect>
+  
+            <!-- file icon -->
+            <path d="M82 118 h52 l18 18 v62 h-70 z" fill="rgba(255,255,255,0.18)"></path>
+            <path d="M134 118 v18 h18" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="3"></path>
+            <text x="120" y="190" text-anchor="middle" class="node-sub">data/raw</text>
+  
+            <text x="120" y="110" text-anchor="middle" class="node-title">Entrada</text>
+            <text x="120" y="140" text-anchor="middle" class="node-sub">CSV “sucio”</text>
+          </g>
+  
+          <!-- Nodo 2: CLEAN -->
+          <g class="step step-2">
+            <rect x="280" y="85" rx="18" ry="18" width="160" height="130" class="node"></rect>
+  
+            <!-- broom icon -->
+            <path d="M320 160 l20 -20 l14 14 l-20 20 z" fill="rgba(255,255,255,0.22)"></path>
+            <path d="M332 172 l36 36" stroke="rgba(255,255,255,0.35)" stroke-width="6" stroke-linecap="round"></path>
+  
+            <text x="360" y="110" text-anchor="middle" class="node-title">Limpieza</text>
+            <text x="360" y="140" text-anchor="middle" class="node-sub">Tipos / Nulos</text>
+            <text x="360" y="190" text-anchor="middle" class="node-sub">src/clean.py</text>
+          </g>
+  
+          <!-- Nodo 3: PROCESSED -->
+          <g class="step step-3">
+            <rect x="520" y="85" rx="18" ry="18" width="160" height="130" class="node"></rect>
+  
+            <!-- table icon -->
+            <rect x="560" y="128" width="80" height="56" rx="8" fill="rgba(255,255,255,0.18)"></rect>
+            <line x1="560" y1="146" x2="640" y2="146" stroke="rgba(255,255,255,0.35)" stroke-width="3"></line>
+            <line x1="560" y1="164" x2="640" y2="164" stroke="rgba(255,255,255,0.35)" stroke-width="3"></line>
+            <line x1="588" y1="128" x2="588" y2="184" stroke="rgba(255,255,255,0.35)" stroke-width="3"></line>
+  
+            <text x="600" y="110" text-anchor="middle" class="node-title">Salida</text>
+            <text x="600" y="140" text-anchor="middle" class="node-sub">CSV limpio</text>
+            <text x="600" y="190" text-anchor="middle" class="node-sub">data/processed</text>
+          </g>
+  
+          <!-- Nodo 4: FIGURAS -->
+          <g class="step step-4">
+            <rect x="760" y="85" rx="18" ry="18" width="160" height="130" class="node"></rect>
+  
+            <!-- chart icon -->
+            <path d="M800 185 v-40" stroke="rgba(255,255,255,0.35)" stroke-width="8" stroke-linecap="round"></path>
+            <path d="M830 185 v-60" stroke="rgba(255,255,255,0.35)" stroke-width="8" stroke-linecap="round"></path>
+            <path d="M860 185 v-28" stroke="rgba(255,255,255,0.35)" stroke-width="8" stroke-linecap="round"></path>
+            <path d="M790 190 h90" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round"></path>
+  
+            <text x="840" y="110" text-anchor="middle" class="node-title">EDA</text>
+            <text x="840" y="140" text-anchor="middle" class="node-sub">Gráficos</text>
+            <text x="840" y="190" text-anchor="middle" class="node-sub">reports/figures</text>
+          </g>
+  
+          <!-- Nodo 5: REPORTE -->
+          <g class="step step-5">
+            <rect x="1000" y="85" rx="18" ry="18" width="160" height="130" class="node"></rect>
+  
+            <!-- document icon -->
+            <path d="M1040 120 h70 v90 h-70 z" fill="rgba(255,255,255,0.18)"></path>
+            <line x1="1050" y1="145" x2="1100" y2="145" stroke="rgba(255,255,255,0.35)" stroke-width="3"></line>
+            <line x1="1050" y1="165" x2="1100" y2="165" stroke="rgba(255,255,255,0.35)" stroke-width="3"></line>
+            <line x1="1050" y1="185" x2="1088" y2="185" stroke="rgba(255,255,255,0.35)" stroke-width="3"></line>
+  
+            <text x="1080" y="110" text-anchor="middle" class="node-title">Insights</text>
+            <text x="1080" y="140" text-anchor="middle" class="node-sub">Resumen</text>
+            <text x="1080" y="190" text-anchor="middle" class="node-sub">reports/summary.md</text>
+          </g>
+        </svg>
+      </div>
+  
+      <div class="grid sm">
+        <div class="column">
+          <h4>Qué se evalúa</h4>
+          <ul>
+            <li>Reproducibilidad (carpetas + requirements)</li>
+            <li>Calidad de datos (limpieza y justificación)</li>
+            <li>Comunicación (gráficos + conclusiones)</li>
+          </ul>
+        </div>
+        <div class="column">
+          <h4>Qué NO es</h4>
+          <ul>
+            <li>No es “copiar/pegar código”</li>
+            <li>No es solo graficar</li>
+            <li>Es un proceso completo y defendible</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>RAW vs PROCESSED</h2>
+      <p class="text-intro">La diferencia entre “tener datos” y “tener datos confiables”.</p>
+  
+      <div class="grid sm">
+        <!-- RAW -->
+        <div class="column">
+          <div class="compare-card raw">
+            <h3>data/raw/ventas_sucio.csv</h3>
+            <p class="tag">Entrada (no modificar)</p>
+  
+  <pre><code class="language-text">fecha,producto,categoria,precio,cantidad
+  2025-01-01, Laptop ,Electronica,$1200,2
+  01/02/2025,Mouse, Electronica ,25,cinco
+  2025-01-02,Silla,Oficina,150,
+  ...</code></pre>
+  
+            <ul class="checklist bad">
+              <li>Espacios extra en texto</li>
+              <li>Precios con símbolos ($, comas)</li>
+              <li>Cantidades como texto (“cinco”)</li>
+              <li>Fechas con formatos mixtos</li>
+              <li>Nulos en columnas críticas</li>
+            </ul>
+          </div>
+        </div>
+  
+        <!-- PROCESSED -->
+        <div class="column">
+          <div class="compare-card good">
+            <h3>data/processed/ventas_limpio.csv</h3>
+            <p class="tag">Salida (lista para análisis)</p>
+  
+  <pre><code class="language-text">fecha,producto,categoria,precio,cantidad,total
+  2025-01-01,Laptop,Electronica,1200.0,2.0,2400.0
+  2025-01-02,Mouse,Electronica,25.0,5.0,125.0
+  2025-01-02,Silla,Oficina,150.0,1.0,150.0
+  ...</code></pre>
+  
+            <ul class="checklist ok">
+              <li>Tipos correctos (fecha, float, int)</li>
+              <li>Valores faltantes tratados</li>
+              <li>Columnas estandarizadas</li>
+              <li>Features listas (total, mes, etc.)</li>
+              <li>Listo para EDA y visualización</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+  
+      <div class="callout">
+        <strong>Idea clave:</strong> si el pipeline no es reproducible, los resultados no son defendibles.
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-light">
+    <div class="wrap">
+      <h2>Checklist de calidad (antes de analizar)</h2>
+      <p class="text-intro">Si no pasás esto, tus conclusiones pueden ser basura aunque el código “corra”.</p>
+  
+      <div class="quality-grid">
+        <div class="qcard">
+          <h4>1) Tipos correctos</h4>
+          <p><strong>fecha</strong> es datetime, <strong>precio</strong> y <strong>cantidad</strong> son numéricos.</p>
+          <pre><code class="language-python">df.dtypes</code></pre>
+        </div>
+  
+        <div class="qcard">
+          <h4>2) Nulos controlados</h4>
+          <p>Sabés cuántos hay y qué estrategia aplicaste (drop o imputación).</p>
+          <pre><code class="language-python">df.isna().sum()</code></pre>
+        </div>
+  
+        <div class="qcard">
+          <h4>3) Duplicados revisados</h4>
+          <p>Verificás si hay filas repetidas que inflan totales.</p>
+          <pre><code class="language-python">df.duplicated().sum()</code></pre>
+        </div>
+  
+        <div class="qcard">
+          <h4>4) Rango lógico</h4>
+          <p>¿Precio negativo? ¿Cantidad 0? ¿Fechas futuras?</p>
+          <pre><code class="language-python">df[["precio","cantidad"]].describe()</code></pre>
+        </div>
+  
+        <div class="qcard">
+          <h4>5) Dataset reproducible</h4>
+          <p>Guardás salida limpia y podés correr todo desde cero.</p>
+          <pre><code class="language-python">df.to_csv("data/processed/ventas_limpio.csv", index=False)</code></pre>
+        </div>
+  
+        <div class="qcard emphasis">
+          <h4>✅ Regla de oro</h4>
+          <p><strong>Primero</strong> calidad y trazabilidad.<br><strong>Luego</strong> gráficos e insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Errores comunes (y solución rápida)</h2>
+      <p class="text-intro">Lo normal hoy es que algo falle. Lo importante es saber diagnosticar.</p>
+  
+      <div class="trouble">
+        <div class="trow">
+          <div class="tleft">
+            <h4>VS Code no detecta el venv</h4>
+            <p>Seleccioná el intérprete correcto.</p>
+          </div>
+          <div class="tright">
+  <pre><code class="language-text">Ctrl+Shift+P → Python: Select Interpreter
+  Elegir: .venv</code></pre>
+          </div>
+        </div>
+  
+        <div class="trow">
+          <div class="tleft">
+            <h4>pip instala pero “import pandas” falla</h4>
+            <p>Estás usando otro Python (venv no activo).</p>
+          </div>
+          <div class="tright">
+  <pre><code class="language-bash"># verifica
+  python -c "import sys; print(sys.executable)"
+  
+  # activa venv y reinstala
+  pip install pandas numpy matplotlib</code></pre>
+          </div>
+        </div>
+  
+        <div class="trow">
+          <div class="tleft">
+            <h4>FileNotFoundError (no encuentra el CSV)</h4>
+            <p>Ruta incorrecta desde el notebook.</p>
+          </div>
+          <div class="tright">
+  <pre><code class="language-python">from pathlib import Path
+  Path(".").resolve()   # dónde estás parado
+  Path("../data/raw/ventas_sucio.csv").exists()</code></pre>
+          </div>
+        </div>
+  
+        <div class="trow">
+          <div class="tleft">
+            <h4>Fechas quedan como “NaT”</h4>
+            <p>Formato mixto: probá dayfirst True/False.</p>
+          </div>
+          <div class="tright">
+  <pre><code class="language-python">pd.to_datetime(df["fecha"], errors="coerce", dayfirst=False)
+  pd.to_datetime(df["fecha"], errors="coerce", dayfirst=True)</code></pre>
+          </div>
+        </div>
+  
+        <div class="trow">
+          <div class="tleft">
+            <h4>Caracteres raros (tildes, ñ)</h4>
+            <p>Encoding del CSV.</p>
+          </div>
+          <div class="tright">
+  <pre><code class="language-python">pd.read_csv("archivo.csv", encoding="utf-8")
+  pd.read_csv("archivo.csv", encoding="latin1")</code></pre>
+          </div>
+        </div>
+      </div>
+  
+      <div class="callout">
+        <strong>Tip:</strong> Copiá el error exacto. El mensaje casi siempre dice la causa real.
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-dark">
+    <div class="wrap">
+      <h2>Entrega del Lab 1</h2>
+      <p class="text-intro">No es solo código. Es proceso + calidad + interpretación.</p>
+  
+      <div class="deliver-grid">
+  
+        <div class="dcard">
+          <h4>📓 Notebook ejecutable</h4>
+          <ul>
+            <li>Corre de principio a fin</li>
+            <li>Sin errores</li>
+            <li>Celdas ordenadas</li>
+          </ul>
+        </div>
+  
+        <div class="dcard">
+          <h4>🧹 Limpieza documentada</h4>
+          <ul>
+            <li>Explicar estrategia de nulos</li>
+            <li>Tipos corregidos</li>
+            <li>Justificación clara</li>
+          </ul>
+        </div>
+  
+        <div class="dcard">
+          <h4>📊 Visualizaciones</h4>
+          <ul>
+            <li>Mínimo 4 gráficos</li>
+            <li>Títulos y etiquetas</li>
+            <li>Conclusión debajo</li>
+          </ul>
+        </div>
+  
+        <div class="dcard">
+          <h4>🧾 Mini-reporte</h4>
+          <ul>
+            <li>3 hallazgos</li>
+            <li>1 limitación</li>
+            <li>1 recomendación</li>
+          </ul>
+        </div>
+  
+      </div>
+  
+      <div class="rubric">
+        <h4>Rúbrica</h4>
+        <div class="rubric-grid">
+          <div>Calidad de datos</div><div>25%</div>
+          <div>Transformaciones</div><div>25%</div>
+          <div>Visualización</div><div>25%</div>
+          <div>Interpretación</div><div>15%</div>
+          <div>Orden y reproducibilidad</div><div>10%</div>
+        </div>
+      </div>
+  
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Mapa del Notebook (Clase 1)</h2>
+      <p class="text-intro">Plan de trabajo recomendado para las 4 horas.</p>
+  
+      <div class="timeline">
+  
+        <div class="time-block">
+          <div class="time">00:00 – 00:45</div>
+          <div>
+            <h4>Instalación + entorno</h4>
+            <p>venv, pip, estructura de carpetas, prueba de imports.</p>
+          </div>
+        </div>
+  
+        <div class="time-block">
+          <div class="time">00:45 – 01:30</div>
+          <div>
+            <h4>Carga + Perfilado</h4>
+            <p>head(), info(), nulos, identificar problemas.</p>
+          </div>
+        </div>
+  
+        <div class="time-block">
+          <div class="time">01:30 – 02:30</div>
+          <div>
+            <h4>Limpieza + Nulos</h4>
+            <p>Tipos correctos, estrategia de imputación o drop.</p>
+          </div>
+        </div>
+  
+        <div class="time-block">
+          <div class="time">02:30 – 03:15</div>
+          <div>
+            <h4>Feature Engineering + Outliers</h4>
+            <p>total, mes, IQR, análisis exploratorio.</p>
+          </div>
+        </div>
+  
+        <div class="time-block">
+          <div class="time">03:15 – 04:00</div>
+          <div>
+            <h4>Visualización + Mini-reporte</h4>
+            <p>Gráficos claros + conclusiones accionables.</p>
+          </div>
+        </div>
+  
+      </div>
+  
+      <div class="callout">
+        <strong>Mensaje final:</strong> Análisis de datos es convertir datos crudos en decisiones accionables.
+      </div>
+  
+    </div>
+  </section>
+
 </article>
 </main>
 

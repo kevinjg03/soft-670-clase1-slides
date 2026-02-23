@@ -1,17 +1,149 @@
-.bg-primary {
-    background: linear-gradient(135deg, #111827, #1f2937);
-    color: white;
+/* ====== Academic Formal Theme ====== */
+:root{
+    --ink: #111827;
+    --muted: rgba(17,24,39,0.72);
+    --border: rgba(17,24,39,0.14);
+    --panel: #ffffff;
+    --bg: #f9fafb;
+    --accent: #1e3a8a;     /* azul académico */
+    --accent-2: #334155;   /* slate */
   }
   
-  .bg-dark {
-    background: #0f172a;
-    color: white;
+  body{
+    color: var(--ink);
   }
   
-  h1, h2 {
+  /* Títulos sobrios */
+  h1,h2,h3,h4{
+    letter-spacing: 0;
     font-weight: 700;
   }
+  p,li{
+    color: var(--muted);
+    line-height: 1.45;
+  }
   
-  pre {
-    border-radius: 8px;
+  /* Fondos */
+  .bg-light{ background: var(--bg); }
+  .bg-dark{
+    background: var(--bg);
+    color: var(--ink);
+  }
+  
+  /* Cards sobrias */
+  .pipeline-card,
+  .compare-card,
+  .qcard,
+  .callout,
+  .rubric,
+  .trouble{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  
+  /* Badges/etiquetas */
+  .compare-card .tag{
+    background: rgba(30,58,138,0.06);
+    border: 1px solid rgba(30,58,138,0.16);
+    color: var(--accent);
+  }
+  
+  /* Pipeline SVG (sobrio) */
+  .pipe{
+    stroke: rgba(17,24,39,0.35);
+    stroke-width: 3;
+  }
+  #arrow path, #arrow2 path{ fill: rgba(17,24,39,0.35); }
+  
+  .node{
+    fill: #ffffff;
+    stroke: rgba(17,24,39,0.18);
+    stroke-width: 1;
+  }
+  .node-title{
+    fill: var(--accent);
+    font-size: 22px;
+    font-weight: 800;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  }
+  .node-sub{
+    fill: rgba(17,24,39,0.70);
+    font-size: 16px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  }
+  
+  /* Pipeline vertical (lab) en claro */
+  .pipeline-vertical{
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .pbadge{
+    background: rgba(30,58,138,0.10);
+    color: var(--accent);
+  }
+  .pipeline-vertical h4{
+    color: var(--ink);
+  }
+  .pipeline-vertical p{
+    color: var(--muted);
+  }
+  
+  /* Troubleshooting */
+  .tright{
+    background: rgba(30,58,138,0.03);
+  }
+  .tleft p{ color: var(--muted); }
+  
+  /* Checklist */
+  .checklist.bad li{ color: var(--muted); }
+  .checklist.ok li{ color: var(--muted); }
+  
+  /* Deliverables */
+  .dcard{
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  
+  /* Timeline */
+  .timeline{
+    border-left: 3px solid rgba(30,58,138,0.20);
+  }
+  .time-block::before{
+    background: var(--accent);
+  }
+  .time{
+    color: var(--accent);
+  }
+  
+  /* Animación: más discreta */
+  .step{
+    opacity: 0;
+    transform: translateY(4px);
+    animation: fadeUp 520ms ease forwards;
+  }
+  @keyframes fadeUp{
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Responsive grids */
+  .quality-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .deliver-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  @media (max-width: 900px){
+    .quality-grid, .deliver-grid{ grid-template-columns: 1fr; }
+    .trow{ grid-template-columns: 1fr; }
   }
