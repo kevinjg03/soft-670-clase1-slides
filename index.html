@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>SOFT-670 | Clase 1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- WebSlides CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/webslides@1.5.0/static/css/webslides.css">
+
+  <!-- Highlight.js for code -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+
+<body>
+<main role="main">
+<article id="webslides" class="vertical">
+
+<!-- SLIDE 1 -->
+<section class="bg-primary aligncenter">
+  <div class="wrap">
+    <h1><strong>SOFT-670</strong></h1>
+    <h2>Python para Análisis de Datos</h2>
+    <p>Clase 1 — Fundamentos + Lab Avanzado</p>
+    <p><strong>Profesor:</strong> Kevin Jiménez Garro</p>
+  </div>
+</section>
+
+<!-- SLIDE 2 -->
+<section>
+  <div class="wrap">
+    <h2>¿Qué es Análisis de Datos?</h2>
+    <ul>
+      <li>Convertir datos crudos en decisiones accionables</li>
+      <li>Explorar, limpiar, transformar</li>
+      <li>Visualizar para entender patrones</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SLIDE 3 -->
+<section>
+  <div class="wrap">
+    <h2>Stack Tecnológico del Curso</h2>
+    <ul>
+      <li>Python 3.x</li>
+      <li>Pandas</li>
+      <li>NumPy</li>
+      <li>Matplotlib</li>
+      <li>(Más adelante) Machine Learning</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SLIDE 4 -->
+<section>
+  <div class="wrap">
+    <h2>Estructura Profesional del Proyecto</h2>
+<pre><code class="language-bash">
+soft-670-proyecto/
+├── data/raw
+├── data/processed
+├── notebooks/
+├── src/
+├── reports/
+└── requirements.txt
+</code></pre>
+  </div>
+</section>
+
+<!-- SLIDE 5 -->
+<section>
+  <div class="wrap">
+    <h2>Flujo del Lab 1</h2>
+    <ol>
+      <li>Cargar dataset</li>
+      <li>Perfilado</li>
+      <li>Limpieza</li>
+      <li>Tratamiento de nulos</li>
+      <li>Feature engineering</li>
+      <li>Outliers</li>
+      <li>Visualización</li>
+    </ol>
+  </div>
+</section>
+
+<!-- SLIDE 6 -->
+<section>
+  <div class="wrap">
+    <h2>Cargar Dataset</h2>
+<pre><code class="language-python">
+import pandas as pd
+
+df = pd.read_csv("ventas_sucio.csv")
+df.head()
+</code></pre>
+  </div>
+</section>
+
+<!-- SLIDE 7 -->
+<section>
+  <div class="wrap">
+    <h2>Perfilado Rápido</h2>
+<pre><code class="language-python">
+df.info()
+df.isna().sum()
+df.describe()
+</code></pre>
+  </div>
+</section>
+
+<!-- SLIDE 8 -->
+<section>
+  <div class="wrap">
+    <h2>Limpieza de Datos</h2>
+<pre><code class="language-python">
+df["producto"] = df["producto"].str.strip()
+df["precio"] = df["precio"].str.replace("$","")
+</code></pre>
+  </div>
+</section>
+
+<!-- SLIDE 9 -->
+<section>
+  <div class="wrap">
+    <h2>Feature Engineering</h2>
+<pre><code class="language-python">
+df["total"] = df["precio"] * df["cantidad"]
+df["mes"] = df["fecha"].dt.month
+</code></pre>
+  </div>
+</section>
+
+<!-- SLIDE 10 -->
+<section>
+  <div class="wrap">
+    <h2>Detección de Outliers (IQR)</h2>
+<pre><code class="language-python">
+Q1 = df["total"].quantile(0.25)
+Q3 = df["total"].quantile(0.75)
+IQR = Q3 - Q1
+</code></pre>
+  </div>
+</section>
+
+<!-- SLIDE 11 -->
+<section>
+  <div class="wrap">
+    <h2>Visualización</h2>
+<pre><code class="language-python">
+plt.hist(df["total"])
+plt.show()
+</code></pre>
+  </div>
+</section>
+
+<!-- SLIDE 12 -->
+<section class="bg-dark aligncenter">
+  <div class="wrap">
+    <h2>Mini-Reporte</h2>
+    <ul>
+      <li>3 Hallazgos</li>
+      <li>1 Limitación</li>
+      <li>1 Recomendación</li>
+    </ul>
+  </div>
+</section>
+
+</article>
+</main>
+
+<script>
+  hljs.highlightAll();
+  window.ws = new WebSlides();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/webslides@1.5.0/static/js/webslides.js"></script>
+
+</body>
+</html>

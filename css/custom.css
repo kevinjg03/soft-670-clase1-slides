@@ -1,0 +1,17 @@
+.bg-primary {
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: white;
+  }
+  
+  .bg-dark {
+    background: #0f172a;
+    color: white;
+  }
+  
+  h1, h2 {
+    font-weight: 700;
+  }
+  
+  pre {
+    border-radius: 8px;
+  }
